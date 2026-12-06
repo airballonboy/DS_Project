@@ -61,10 +61,10 @@ data_clean <- data[-which(data$Bedrooms == 33), ]
 
 # Remove outliers 
 data_clean <- data[-which(data$Price %in% outlier_price), ]
-data_clean <- data[-which(data$Bedrooms %in% outlier_bed), ]
-data_clean <- data[-which(data$Bathrooms %in% outlier_bath), ]
-data_clean <- data[-which(data$Living_Area %in% outlier_living), ]
-data_clean <- data[-which(data$Land_Area %in% outlier_land), ]
+data_clean <- data_clean[-which(data$Bedrooms %in% outlier_bed), ]
+data_clean <- data_clean[-which(data$Bathrooms %in% outlier_bath), ]
+data_clean <- data_clean[-which(data$Living_Area %in% outlier_living), ]
+data_clean <- data_clean[-which(data$Land_Area %in% outlier_land), ]
 
 # 5. Report row counts before and after cleaning
 print(paste("Rows before cleaning:", 8000))
