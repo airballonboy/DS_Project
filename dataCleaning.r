@@ -18,7 +18,7 @@ summary(data)
 sum(duplicated(data))          
 data[duplicated(data), ]       
 
-data <- unique(data)           # Keeps only unique rows 
+data <- unique(data)           # Keeps only unique rows
 sum(duplicated(data))          
 
 # 2. Check data types 
@@ -51,39 +51,46 @@ length(outlier_price)
 length(outlier_bed)            
 length(outlier_bath)           
 length(outlier_living)         
-length(outlier_land) 
-
-# Display the impossible bedroom record
-data[which(data$Bedrooms == 33), ]
-
-# Remove ONLY that impossible typo row 
-data_clean <- data[-which(data$Bedrooms == 33), ]
+length(outlier_land)
+# Remove ONLY that impossible typo row
+data_clean <- data
 
 # 5. Get rows of all outliers. By updating the boxplots and getting index of rows containing outliers by 1st and 5th and remove outliers
-boxplot_price <- boxplot(data_clean$Price, plot = FALSE) #update the plot without print it again
 outlier_rows_price <- which(data_clean$Price < boxplot_price$stats[1] | data_clean$Price > boxplot_price$stats[5])
 data_clean <- data_clean[-outlier_rows_price, ]
 
-boxplot_bed <- boxplot(data_clean$Bedrooms, plot = FALSE)
 outlier_rows_bed <- which(data_clean$Bedrooms < boxplot_bed$stats[1] | data_clean$Bedrooms > boxplot_bed$stats[5])
 data_clean <- data_clean[-outlier_rows_bed, ]
 
-boxplot_bath <- boxplot(data_clean$Bathrooms, plot = FALSE)
 outlier_rows_bath <- which(data_clean$Bathrooms < boxplot_bath$stats[1] | data_clean$Bathrooms > boxplot_bath$stats[5])
 data_clean <- data_clean[-outlier_rows_bath, ]
 
-boxplot_living <- boxplot(data_clean$Living_Area, plot = FALSE)
 outlier_rows_living <- which(data_clean$Living_Area < boxplot_living$stats[1] | data_clean$Living_Area > boxplot_living$stats[5])
 data_clean <- data_clean[-outlier_rows_living, ]
 
-boxplot_land <- boxplot(data_clean$Land_Area, plot = FALSE)
+outlier_rows_land <- which(data_clean$Land_Area < boxplot_land$stats[1] | data_clean$Land_Area > boxplot_land$stats[5])
+data_clean <- data_clean[-outlier_rows_land, ]
+
+# Remove ONLY that impossible typo row
+data_clean <- data
+
+# 5. Get rows of all outliers. By updating the boxplots and getting index of rows containing outliers by 1st and 5th and remove outliers
+outlier_rows_price <- which(data_clean$Price < boxplot_price$stats[1] | data_clean$Price > boxplot_price$stats[5])
+data_clean <- data_clean[-outlier_rows_price, ]
+
+outlier_rows_bed <- which(data_clean$Bedrooms < boxplot_bed$stats[1] | data_clean$Bedrooms > boxplot_bed$stats[5])
+data_clean <- data_clean[-outlier_rows_bed, ]
+
+outlier_rows_bath <- which(data_clean$Bathrooms < boxplot_bath$stats[1] | data_clean$Bathrooms > boxplot_bath$stats[5])
+data_clean <- data_clean[-outlier_rows_bath, ]
+
+outlier_rows_living <- which(data_clean$Living_Area < boxplot_living$stats[1] | data_clean$Living_Area > boxplot_living$stats[5])
+data_clean <- data_clean[-outlier_rows_living, ]
+
 outlier_rows_land <- which(data_clean$Land_Area < boxplot_land$stats[1] | data_clean$Land_Area > boxplot_land$stats[5])
 data_clean <- data_clean[-outlier_rows_land, ]
 
 
-# 6. While loop to remove the remaining outliers
-remaining_outliers = length(boxplot(data_clean$Price)) + length(boxplot(data_clean$Price))
-# while(>0)
 
 # 7. Report row counts before and after cleaning
 print(paste("Rows before cleaning:", 8000))
