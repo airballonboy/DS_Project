@@ -28,59 +28,104 @@ is.integer(data$Bedrooms)
 # 3. Check and remove missing or blank values
 sum(is.na(data))               # Checks NA and NaN 
 sum(data == "")                # Checks blank entries 
-
 data <- na.omit(data)          # Removes any rows with NA 
 
+
 # 4. Inspect outliers using boxplots 
-boxplot_price  <- boxplot(data$Price, main = "Price")
-boxplot_bed    <- boxplot(data$Bedrooms, main = "Bedrooms")
-boxplot_bath   <- boxplot(data$Bathrooms, main = "Bathrooms")
-boxplot_living <- boxplot(data$Living_Area, main = "Living Area")
-boxplot_land   <- boxplot(data$Land_Area, main = "Land Area")
+boxplot_price  <- boxplot(data$Price, main = "Price Before", plot=FALSE)
+boxplot_bed    <- boxplot(data$Bedrooms, main = "Bedrooms Before", plot=FALSE)
+boxplot_bath   <- boxplot(data$Bathrooms, main = "Bathrooms Before", plot=FALSE)
+boxplot_living <- boxplot(data$Living_Area, main = "Living Area Before", plot=FALSE)
+boxplot_land   <- boxplot(data$Land_Area, main = "Land Area Before", plot=FALSE)
 
-
-
-outlier_price  <- (boxplot_price)$out
-outlier_bed    <- (boxplot_bed)$out
-outlier_bath   <- (boxplot_bath)$out
-outlier_living <- (boxplot_living)$out
-outlier_land   <- (boxplot_land)$out
-
-# Count how many boxplot outliers exist in each column
-length(outlier_price)          
-length(outlier_bed)            
-length(outlier_bath)           
-length(outlier_living)         
-length(outlier_land)
-# Remove ONLY that impossible typo row
+# Stage 5: Outlier Detection & Removal
 data_clean <- data
 
-# 5. Get rows of all outliers. By updating the boxplots and getting index of rows containing outliers by 1st and 5th and remove outliers
-outlier_rows_price <- which(data_clean$Price < boxplot_price$stats[1] | data_clean$Price > boxplot_price$stats[5])
-data_clean <- data_clean[-outlier_rows_price, ]
+outlier_colums <- c("Price","Bedrooms","Bathrooms","Living_Area","Land_Area")
+#!Calculating constants
+Q1 <- c()
+Q3 <- c()
+IQ <- c()
+Lower <- c()
+Upper <- c()
+Extreme_Lower <- c()
+Extreme_Upper <- c()
 
-outlier_rows_bed <- which(data_clean$Bedrooms < boxplot_bed$stats[1] | data_clean$Bedrooms > boxplot_bed$stats[5])
-data_clean <- data_clean[-outlier_rows_bed, ]
 
-outlier_rows_bath <- which(data_clean$Bathrooms < boxplot_bath$stats[1] | data_clean$Bathrooms > boxplot_bath$stats[5])
-data_clean <- data_clean[-outlier_rows_bath, ]
+for(i in 1:5){
 
-outlier_rows_living <- which(data_clean$Living_Area < boxplot_living$stats[1] | data_clean$Living_Area > boxplot_living$stats[5])
-data_clean <- data_clean[-outlier_rows_living, ]
+    Q1[i] <- quantile(data_clean[[outlier_colums[i]]],  0.25)
+    Q3[i] <- quantile(data_clean[[outlier_colums[i]]],  0.75)
 
-outlier_rows_land <- which(data_clean$Land_Area < boxplot_land$stats[1] | data_clean$Land_Area > boxplot_land$stats[5])
-data_clean <- data_clean[-outlier_rows_land, ]
+    IQ[i] <- ( Q3[i] - Q1[i] )
 
-# 7. Report row counts before and after cleaning
+    Lower[i]         <- Q1[i] - (1.5 * IQ[i])
+    Upper[i]         <- Q3[i] + (1.5 * IQ[i])
+    Extreme_Lower[i] <- Q1[i] - (3 * IQ[i])
+    Extreme_Upper[i] <- Q3[i] + (3 * IQ[i])
+
+}
+
+Normal_Outlier_Count <- c()
+Extreme_Outlier_Count <- c()
+
+#!work el fallah le rasd el outlier b naga7
+for (i in 1:nrow(data_clean)){
+    Normal_Count <- 0 
+    Extreme_Count <- 0  
+
+        for (b in 1:5) {  
+            row_value <- data_clean[i,outlier_colums[b]]
+
+            if (row_value < Extreme_Lower[b] || row_value > Extreme_Upper[b]) {
+                Extreme_Count <- Extreme_Count + 1
+                }
+            else if (row_value < Lower[b] || row_value > Upper[b]) {
+                    Normal_Count <- Normal_Count + 1
+                }
+    }
+
+Normal_Outlier_Count[i] <- Normal_Count
+Extreme_Outlier_Count[i] <- Extreme_Count  
+
+} 
+
+
+#! m3 belal lel 8aseel mafish mosta7eel 🧺🔥 remove outlier
+Rows_To_Remove <- c()
+
+for(i in 1:nrow(data_clean)){
+    Remove_Flag <- 0
+
+    if (Normal_Outlier_Count[i] >= 2 || Extreme_Outlier_Count[i] >= 1){
+        Remove_Flag <- 1
+    }
+    Rows_To_Remove[i] <- Remove_Flag 
+}
+
+sum(Rows_To_Remove == 1)
+
+for(i in nrow(data_clean):1){
+
+    if(Rows_To_Remove[i]==1){
+        data_clean <- data_clean[-i,]
+    }
+}
+
+# 6. Report row counts before and after cleaning
 print(paste("Rows before cleaning:", 8000))
 print(paste("Rows after cleaning:", nrow(data_clean)))
 
-# # 8. Save the cleaned dataset to CSV
+# 7. Save the cleaned dataset to CSV
 write.csv(data_clean, "House_Price_Cleaned.csv", row.names = FALSE)
 
+# 8. Inspect outliers using boxplots after cleaning to double check
+boxplot(data_clean$Price, main = "Price Cleaned", plot=FALSE)
+boxplot(data_clean$Bedrooms, main = "Bedrooms Cleaned", plot=FALSE)
+boxplot(data_clean$Bathrooms, main = "Bathrooms Cleaned", plot=FALSE)
+boxplot(data_clean$Living_Area, main = "Living Area Cleaned", plot=FALSE)
+boxplot(data_clean$Land_Area, main = "Land Area Cleaned", plot=FALSE)
 
-boxplot_price  <- boxplot(data_clean$Price, main = "Price Cleaned")
-boxplot_bed    <- boxplot(data_clean$Bedrooms, main = "Bedrooms Cleaned")
-boxplot_bath   <- boxplot(data_clean$Bathrooms, main = "Bathrooms Cleaned")
-boxplot_living <- boxplot(data_clean$Living_Area, main = "Living Area Cleaned")
-boxplot_land   <- boxplot(data_clean$Land_Area, main = "Land Area Cleaned")
+#9 K-means Clustering
+kmeans = kmeans(data_clean,centers = 2)
+print(kmeans)
