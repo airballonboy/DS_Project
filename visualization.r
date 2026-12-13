@@ -158,7 +158,7 @@ hist( d$price ,
 
 #Q2 We need to compare house prices by bedroom count so use the scatter plot (bedrooms VS prices)
 plot( d$bedrooms, 
-      d$Price, main = " bedrooms count VS prices"
+      d$Price, main = " bedrooms count VS prices",
       xlab="Bedrooms number " , 
       ylab="prices",col="lightblue" )
 
@@ -174,13 +174,13 @@ plot( d$condition,
 
 #another ans for Q2
  boxplot(Price ~ Condition,
-        data = df
+        data = df,
         xlab = "Condition",
         ylab = "Price",
-         main = "House Prices VS Condition")
+        main = "House Prices VS Condition")
 
  boxplot(Price ~ bedrooms,
-         data = df
+         data = df,
          xlab = "bedrooms",
          ylab = "Price",
          main = "House Prices VS bedrooms")
