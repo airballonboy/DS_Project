@@ -1,6 +1,8 @@
-# Stage 1: Load and Inspect the Dataset 
+install.packages("reader")
+library(reader)
 
-data <- read.csv("DS_project/housePrice.csv")
+# Stage 1: Load and Inspect the Dataset 
+data <- read.csv(file.choose())
 
 # Check rows and columns (8000 rows, 8 columns)
 dim(data)
@@ -53,17 +55,17 @@ Extreme_Upper <- c()
 
 
 for(i in 1:5){
-
-    Q1[i] <- quantile(data_clean[[outlier_colums[i]]],  0.25)
-    Q3[i] <- quantile(data_clean[[outlier_colums[i]]],  0.75)
-
-    IQ[i] <- ( Q3[i] - Q1[i] )
-
-    Lower[i]         <- Q1[i] - (1.5 * IQ[i])
-    Upper[i]         <- Q3[i] + (1.5 * IQ[i])
-    Extreme_Lower[i] <- Q1[i] - (3 * IQ[i])
-    Extreme_Upper[i] <- Q3[i] + (3 * IQ[i])
-
+  
+  Q1[i] <- quantile(data_clean[[outlier_colums[i]]],  0.25)
+  Q3[i] <- quantile(data_clean[[outlier_colums[i]]],  0.75)
+  
+  IQ[i] <- ( Q3[i] - Q1[i] )
+  
+  Lower[i]         <- Q1[i] - (1.5 * IQ[i])
+  Upper[i]         <- Q3[i] + (1.5 * IQ[i])
+  Extreme_Lower[i] <- Q1[i] - (3 * IQ[i])
+  Extreme_Upper[i] <- Q3[i] + (3 * IQ[i])
+  
 }
 
 Normal_Outlier_Count <- c()
@@ -71,23 +73,23 @@ Extreme_Outlier_Count <- c()
 
 #!work el fallah le rasd el outlier b naga7
 for (i in 1:nrow(data_clean)){
-    Normal_Count <- 0 
-    Extreme_Count <- 0  
-
-        for (b in 1:5) {  
-            row_value <- data_clean[i,outlier_colums[b]]
-
-            if (row_value < Extreme_Lower[b] || row_value > Extreme_Upper[b]) {
-                Extreme_Count <- Extreme_Count + 1
-                }
-            else if (row_value < Lower[b] || row_value > Upper[b]) {
-                    Normal_Count <- Normal_Count + 1
-                }
+  Normal_Count <- 0 
+  Extreme_Count <- 0  
+  
+  for (b in 1:5) {  
+    row_value <- data_clean[i,outlier_colums[b]]
+    
+    if (row_value < Extreme_Lower[b] || row_value > Extreme_Upper[b]) {
+      Extreme_Count <- Extreme_Count + 1
     }
-
-Normal_Outlier_Count[i] <- Normal_Count
-Extreme_Outlier_Count[i] <- Extreme_Count  
-
+    else if (row_value < Lower[b] || row_value > Upper[b]) {
+      Normal_Count <- Normal_Count + 1
+    }
+  }
+  
+  Normal_Outlier_Count[i] <- Normal_Count
+  Extreme_Outlier_Count[i] <- Extreme_Count  
+  
 } 
 
 
@@ -95,21 +97,21 @@ Extreme_Outlier_Count[i] <- Extreme_Count
 Rows_To_Remove <- c()
 
 for(i in 1:nrow(data_clean)){
-    Remove_Flag <- 0
-
-    if (Normal_Outlier_Count[i] >= 2 || Extreme_Outlier_Count[i] >= 1){
-        Remove_Flag <- 1
-    }
-    Rows_To_Remove[i] <- Remove_Flag 
+  Remove_Flag <- 0
+  
+  if (Normal_Outlier_Count[i] >= 2 || Extreme_Outlier_Count[i] >= 1){
+    Remove_Flag <- 1
+  }
+  Rows_To_Remove[i] <- Remove_Flag 
 }
 
 sum(Rows_To_Remove == 1)
 
 for(i in nrow(data_clean):1){
-
-    if(Rows_To_Remove[i]==1){
-        data_clean <- data_clean[-i,]
-    }
+  
+  if(Rows_To_Remove[i]==1){
+    data_clean <- data_clean[-i,]
+  }
 }
 
 # 6. Report row counts before and after cleaning
@@ -117,7 +119,7 @@ print(paste("Rows before cleaning:", 8000))
 print(paste("Rows after cleaning:", nrow(data_clean)))
 
 # 7. Save the cleaned dataset to CSV
-write.csv(data_clean, "housePriceCleaned.csv", row.names = FALSE)
+write.csv(data_clean, "House_Price_Cleaned.csv", row.names = FALSE)
 
 # 8. Inspect outliers using boxplots after cleaning to double check
 boxplot(data_clean$Price, main = "Price Cleaned", plot=FALSE)
