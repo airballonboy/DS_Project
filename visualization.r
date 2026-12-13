@@ -169,6 +169,7 @@ boxplot(data_clean$Price ~ data_clean$Bedrooms,
 plot(data_clean$Living_Area, data_clean$Price, main = "Living area versus prices", xlab="living area" , ylab="prices",col="lightblue" )
 #Living area has direct relationship with price that means larger houses have higher prices than smaller ones , there is someoutliars
 
+<<<<<<< Updated upstream
 #Q4 each attribute vs price
 plot(data_clean$Living_Area, data_clean$Price, main = "Living area versus prices", xlab="living area" , ylab="prices", col="pink")
 plot(data_clean$Land_Area, data_clean$Price, main= "Land area versus prices", xlab ="Land Area", ylab = "prices",col="brown" )
@@ -182,3 +183,19 @@ plot(data_clean$Year_Built,data_clean$Price, main= "Year of construction versus 
 plot(data_clean$Year_Built,data_clean$Price, main= "House prices and year of construction", xlab ="Constuction year", ylab = "House prices", col="aquamarine4" )
 boxplot(data_clean$Price, main= "Unusual house price", ylab= "house prices",col="pink")
 # The boxplot shows many high prices outliers. some houses have high prices but it can be real depemding on its condition
+=======
+
+#another ans for Q2
+ boxplot(Price ~ Condition,
+        data = df,
+        xlab = "Condition",
+        ylab = "Price",
+        main = "House Prices VS Condition")
+
+boxplot(Price ~ bedrooms,
+         data = df,
+         xlab = "bedrooms",
+         ylab = "Price",
+         main = "House Prices VS bedrooms")
+
+>>>>>>> Stashed changes

@@ -1,6 +1,6 @@
 # Stage 1: Load and Inspect the Dataset 
 
-data <- read.csv("DS_project/House_Price.csv")
+data <- read.csv("House_Price.csv")
 
 # Check rows and columns (8000 rows, 8 columns)
 dim(data)
@@ -126,6 +126,3 @@ boxplot(data_clean$Bathrooms, main = "Bathrooms Cleaned", plot=FALSE)
 boxplot(data_clean$Living_Area, main = "Living Area Cleaned", plot=FALSE)
 boxplot(data_clean$Land_Area, main = "Land Area Cleaned", plot=FALSE)
 
-#9 K-means Clustering
-kmeans = kmeans(data_clean,centers = 2)
-print(kmeans)
