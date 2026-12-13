@@ -1,6 +1,6 @@
 # Stage 1: Load and Inspect the Dataset 
 
-data <- read.csv("DS_project/House_Price.csv")
+data <- read.csv("DS_project/housePrice.csv")
 
 # Check rows and columns (8000 rows, 8 columns)
 dim(data)
@@ -117,7 +117,7 @@ print(paste("Rows before cleaning:", 8000))
 print(paste("Rows after cleaning:", nrow(data_clean)))
 
 # 7. Save the cleaned dataset to CSV
-write.csv(data_clean, "House_Price_Cleaned.csv", row.names = FALSE)
+write.csv(data_clean, "housePriceCleaned.csv", row.names = FALSE)
 
 # 8. Inspect outliers using boxplots after cleaning to double check
 boxplot(data_clean$Price, main = "Price Cleaned", plot=FALSE)
