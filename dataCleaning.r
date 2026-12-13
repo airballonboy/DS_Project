@@ -20,17 +20,17 @@ summary(data)
 sum(duplicated(data))          
 data[duplicated(data), ]       
 
-data <- unique(data)           # Keeps only unique rows
-sum(duplicated(data))          
+data_clean <- unique(data)           # Keeps only unique rows
+sum(duplicated(data_clean))          
 
 # 2. Check data types 
-is.numeric(data$Price)         
-is.integer(data$Bedrooms)      
+is.numeric(data_clean$Price)         
+is.integer(data_clean$Bedrooms)      
 
 # 3. Check and remove missing or blank values
-sum(is.na(data))               # Checks NA and NaN 
-sum(data == "")                # Checks blank entries 
-data <- na.omit(data)          # Removes any rows with NA 
+sum(is.na(data_clean))               # Checks NA and NaN 
+sum(data_clean == "")                # Checks blank entries 
+data_clean <- na.omit(data_clean)          # Removes any rows with NA 
 
 
 # 4. Inspect outliers using boxplots 
@@ -40,8 +40,6 @@ boxplot_bath   <- boxplot(data$Bathrooms, main = "Bathrooms Before", plot=FALSE)
 boxplot_living <- boxplot(data$Living_Area, main = "Living Area Before", plot=FALSE)
 boxplot_land   <- boxplot(data$Land_Area, main = "Land Area Before", plot=FALSE)
 
-# Stage 5: Outlier Detection & Removal
-data_clean <- data
 
 outlier_colums <- c("Price","Bedrooms","Bathrooms","Living_Area","Land_Area")
 #!Calculating constants
@@ -127,7 +125,3 @@ boxplot(data_clean$Bedrooms, main = "Bedrooms Cleaned", plot=FALSE)
 boxplot(data_clean$Bathrooms, main = "Bathrooms Cleaned", plot=FALSE)
 boxplot(data_clean$Living_Area, main = "Living Area Cleaned", plot=FALSE)
 boxplot(data_clean$Land_Area, main = "Land Area Cleaned", plot=FALSE)
-
-#9 K-means Clustering
-kmeans = kmeans(data_clean,centers = 2)
-print(kmeans)
