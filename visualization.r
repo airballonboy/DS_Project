@@ -1,4 +1,3 @@
-
 data_clean <- read.csv("housePriceCleaned.csv")
 
 par(c(2,1))
@@ -37,4 +36,3 @@ plot(data_clean$Year_Built,data_clean$Price, main= "Year of construction versus 
 boxplot(data_clean$Price, main= "Unusual house price", ylab= "house prices",col="pink")
 
 # The boxplot shows many high prices outliers. some houses have high prices but it can be real depemding on its condition
-
