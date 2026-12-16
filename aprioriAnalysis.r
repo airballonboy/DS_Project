@@ -8,7 +8,7 @@
 # reading the cleaned data .csv file as a dataframe (data)
 #################################################################
 
-data <- read.csv(file = "housePriceCleaned.csv")
+data <- read.csv(file = "DS_project/House_Price_Cleaned.csv")
 
 #################################################################
 # Using the quantile-based categorisation, the main boundaries
@@ -95,8 +95,8 @@ data$yearBuiltCat <- cut(
 ##################################################################
 
 catData <- data[-c(1:8)]
-head(categorisedData)
-str(categorisedData)
+head(catData)
+str(catData)
 
 #################################################################
 ###########################  PHASE 2  ###########################
@@ -135,8 +135,10 @@ aprioriRules <- apriori(
 print(aprioriRules)
 summary(aprioriRules)
 items(aprioriRules)
-View(inspect(head(aprioriRules, n = 10)))
+inspect(head(aprioriRules, n = 10))
 positiveArules <- subset(aprioriRules, lift > 1)
 
 print(positiveArules)
 summary(positiveArules)
+
+write.csv(catData, "house_price_apriori.csv", row.names = FALSE)
