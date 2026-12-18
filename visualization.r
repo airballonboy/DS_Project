@@ -1,6 +1,6 @@
 data_clean <- read.csv("housePriceCleaned.csv")
 
-par(c(2,1))
+par(mfrow=c(2,1))
 #Q1 we need to know which price occurs frequently and distribution of prices so we will make it by histogram plot
 hist( data_clean$Price,
       col= "skyblue" ,
