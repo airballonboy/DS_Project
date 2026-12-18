@@ -1,15 +1,5 @@
 # CSV Data Analysis Workbench
 
-<p align="center">
-
-**An Interactive Data Science Application for Data Cleaning, Exploration, Association Rule Mining, and Predictive Modeling.**
-
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Launch%20App-blue?style=for-the-badge)](https://tayam.shinyapps.io/ds-project/)
-
-</p>
-
----
-
 ## Overview
 
 The **CSV Data Analysis Workbench** is an interactive web application developed using R and Shiny. It provides an integrated environment for exploring datasets, performing data preprocessing, visualizing patterns, discovering associations, and building predictive models.
@@ -23,8 +13,6 @@ The project uses a House Price dataset to demonstrate how data science technique
 **Try the application here:**
 
 https://tayam.shinyapps.io/ds-project/
-
-No local installation is required to explore the deployed application.
 
 ---
 
@@ -188,25 +176,3 @@ Its main objectives are:
 - Export processed data and analytical results for further use.
 
 ---
-
-## Future Improvements
-
-Potential extensions include:
-
-- Support for uploading custom CSV datasets.
-- Additional machine learning algorithms.
-- More advanced visualization options.
-- Improved model evaluation and performance metrics.
-- Interactive filtering and comparison of discovered patterns.
-
----
-
-## Authors
-
-Developed as an academic Data Science project.
-
----
-
-## License
-
-This project is available for educational and learning purposes.
