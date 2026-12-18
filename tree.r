@@ -1,15 +1,6 @@
-install.packages("rpart")
 library(rpart)
-install.packages("rpart.plot")
 library(rpart.plot)
 
-<<<<<<< Updated upstream
-
-trainingData <- read.csv("House_Price_Cleaned.csv")
-#head(trainingData)
-tree <- rpart(Price ~ Bedrooms + Bathrooms + Living_Area + Land_Area + Floors + Condition + Year_Built, data = trainingData, method = "anova", minsplit = 2, maxdepth = 6)
-rpart.plot(tree, main = "Decision Tree for House Price Prediction", extra = 101, box.palette = "RdBu", shadow.col = "gray", nn = TRUE)  
-=======
 run_tree_fn <- function(data) {
   cat_data <- categorise_data_fn(data)
   if (is.null(cat_data)) {
@@ -63,4 +54,3 @@ plot_tree_fn <- function(tree) {
   }
   rpart.plot(tree, extra = 104)
 }
->>>>>>> Stashed changes

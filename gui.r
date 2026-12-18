@@ -243,12 +243,24 @@ server <- function(input, output, session) {
 
   output$data_plot <- renderPlot({
     df <- cleaned_data()
-    req(df, input$plot_type)
-    req_cols <- c("Price", "Bedrooms", "Bathrooms", "Living_Area", "Land_Area", "Floors", "Condition", "Year_Built")
-    if (!all(req_cols %in% names(df))) {
-      showNotification("Dataset is missing columns required for house price plots.", type = "error")
-      return()
-    }
+    validate(need(!is.null(df) && nrow(df) > 0, "Load a CSV file first to view plots."))
+    req(input$plot_type)
+    needed <- switch(
+      input$plot_type,
+      price_hist = "Price",
+      price_outliers = "Price",
+      price_by_bedrooms = c("Price", "Bedrooms"),
+      living_vs_price = c("Price", "Living_Area"),
+      land_vs_price = c("Price", "Land_Area"),
+      floors_vs_price = c("Price", "Floors"),
+      bathrooms_vs_price = c("Price", "Bathrooms"),
+      bedrooms_vs_price = c("Price", "Bedrooms"),
+      condition_vs_price = c("Price", "Condition"),
+      year_vs_price = c("Price", "Year_Built"),
+      "Price"
+    )
+    missing_cols <- setdiff(needed, names(df))
+    validate(need(length(missing_cols) == 0, paste("Missing required column(s):", paste(missing_cols, collapse = ", "))))
     plot_visualization_fn(df, input$plot_type)
   })
 

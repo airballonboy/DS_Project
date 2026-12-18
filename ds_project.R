@@ -1,6 +1,6 @@
 # Stage 1: Load and Inspect the Dataset 
 
-data <- read.csv("House_Price (1).csv")
+data <- read.csv("House_Price.csv")
 
 # Check rows and columns (8000 rows, 8 columns)
 dim(data)
@@ -106,4 +106,4 @@ for(i in nrow(data_clean):1){
 }
 
 nrow(data_clean)
-View(data_clean)
+if (interactive()) View(data_clean)
