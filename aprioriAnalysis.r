@@ -8,7 +8,7 @@
 # reading the cleaned data .csv file as a dataframe (data)
 #################################################################
 
-data <- read.csv(file = "DS_project/House_Price_Cleaned.csv")
+data <- read.csv(file = "DS_Project/housePriceCleaned.csv")
 
 #################################################################
 # Using the quantile-based categorisation, the main boundaries
@@ -87,6 +87,8 @@ data$yearBuiltCat <- cut(
     include.lowest = TRUE
 )
 
+head(data, n=5)
+
 
 ##################################################################
 # Creating a new dataset (catData) containing only the categorical
@@ -96,6 +98,7 @@ data$yearBuiltCat <- cut(
 
 catData <- data[-c(1:8)]
 head(catData)
+
 str(catData)
 
 #################################################################
@@ -115,7 +118,8 @@ install.packages("arules")
 library("arules")
 help(package="arules")
 transData <- transactions(catData)
-print(transData)
+print(head(transData))
+inspect(head(transData), n=2)
 
 #################################################################
 # Creating a new dataset that contains the association rules
@@ -135,10 +139,11 @@ aprioriRules <- apriori(
 print(aprioriRules)
 summary(aprioriRules)
 items(aprioriRules)
-inspect(head(aprioriRules, n = 10))
+View(inspect(head(aprioriRules, n = 10)))
 positiveArules <- subset(aprioriRules, lift > 1)
 
 print(positiveArules)
 summary(positiveArules)
 
-write.csv(catData, "house_price_apriori.csv", row.names = FALSE)
+
+write.csv(catData, file = "DS_Project/housePriceCategorised.csv", row.names = FALSE)
