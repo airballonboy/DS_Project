@@ -1,0 +1,45 @@
+name: Export Shinylive to docs
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-shinylive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Install shinylive
+        run: Rscript -e 'install.packages("shinylive")'
+
+      - name: Export Shiny app to docs/
+        run: |
+          mkdir -p /tmp/shinylive_app
+          cp app.R gui.r dataCleaning.r aprioriAnalysis.r tree.r visualization.r /tmp/shinylive_app/
+          rm -rf docs
+          Rscript -e 'shinylive::export("/tmp/shinylive_app", "docs")'
+
+      - name: Commit and push docs/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "No changes to docs/"
+          else
+            git commit -m "Build Shinylive static export in docs/"
+            git push
+          fi
