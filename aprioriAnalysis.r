@@ -40,7 +40,7 @@ data$priceCat <- cut(
 
 data$bedroomCount <- cut(
     data$Bedrooms,
-    breaks = c(-Inf, 2, 4, Inf),
+    breaks = c(0, 2, 4, Inf),
     labels = c("Few", "Moderate", "Many"),
     include.lowest = TRUE
 )
