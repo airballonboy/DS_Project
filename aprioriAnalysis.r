@@ -8,7 +8,7 @@
 # reading the cleaned data .csv file as a dataframe (data)
 #################################################################
 
-data <- read.csv(file = "DS_Project/housePriceCleaned.csv")
+data <- read.csv(file = "housePriceCleaned.csv")
 
 #################################################################
 # Using the quantile-based categorisation, the main boundaries
