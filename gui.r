@@ -39,19 +39,6 @@ ui <- fluidPage(
           "Cleaning",
           h3("Prepare the dataset"),
           uiOutput("cleaning_controls"),
-          checkboxInput("remove_duplicates", "Remove duplicate rows", value = TRUE),
-          checkboxInput("remove_outliers", "Remove IQR and extreme outliers", value = TRUE),
-          selectInput(
-            "na_strategy",
-            "How should missing values be handled?",
-            choices = c(
-              "Remove rows containing missing values" = "drop_rows",
-              "Leave them unchanged" = "none",
-              "Remove columns containing missing values" = "drop_columns",
-              "Impute numeric columns with median and categorical columns with mode" = "impute"
-            ),
-            selected = "drop_rows"
-          ),
           actionButton("apply_cleaning", "Apply cleaning", class = "btn-primary"),
           tags$hr(),
           strong("Cleaning report"),
@@ -176,12 +163,6 @@ server <- function(input, output, session) {
     if (is.null(df)) {
       return(helpText("Load a CSV file first to select columns."))
     }
-    selectizeInput(
-      "columns_to_drop",
-      "Columns to drop (optional)",
-      choices = names(df),
-      multiple = TRUE
-    )
   })
 
   observeEvent(input$apply_cleaning, {
@@ -191,13 +172,7 @@ server <- function(input, output, session) {
       return()
     }
 
-    res <- clean_data_fn(
-      data = df,
-      remove_duplicates = input$remove_duplicates,
-      na_strategy = input$na_strategy,
-      remove_outliers = input$remove_outliers,
-      columns_to_drop = input$columns_to_drop
-    )
+    res <- clean_data_fn(data = df)
 
     if (nrow(res$data) == 0 || ncol(res$data) == 0) {
       showNotification("Cleaning removed all rows or columns. Adjust your cleaning options.", type = "error")
@@ -227,13 +202,12 @@ server <- function(input, output, session) {
       "Choose a plot",
       choices = c(
         "Distribution of House prices (Histogram)" = "price_hist",
-        "House Prices vs Bedrooms (Boxplot)" = "price_by_bedrooms",
         "Living Area vs Prices (Scatter)" = "living_vs_price",
         "Land Area vs Prices (Scatter)" = "land_vs_price",
-        "Floors vs Prices (Scatter)" = "floors_vs_price",
-        "Bathrooms vs Prices (Scatter)" = "bathrooms_vs_price",
-        "Bedrooms vs Prices (Scatter)" = "bedrooms_vs_price",
-        "Condition vs Prices (Scatter)" = "condition_vs_price",
+        "Floors vs Prices (Boxplot)" = "floors_vs_price",
+        "Bathrooms vs Prices (Boxplot)" = "bathrooms_vs_price",
+        "Bedrooms vs Prices (Boxplot)" = "bedrooms_vs_price",
+        "Condition vs Prices (Boxplot)" = "condition_vs_price",
         "Year Built vs Prices (Scatter)" = "year_vs_price",
         "Unusual House Price Outliers (Boxplot)" = "price_outliers"
       ),

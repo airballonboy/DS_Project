@@ -3,31 +3,10 @@ library(rpart)
 install.packages("rpart.plot")
 library(rpart.plot)
 
-<<<<<<< Updated upstream
-
-trainingData <- read.csv("House_Price_Cleaned.csv")
-#head(trainingData)
-tree <- rpart(Price ~ Bedrooms + Bathrooms + Living_Area + Land_Area + Floors + Condition + Year_Built, data = trainingData, method = "anova", minsplit = 2, maxdepth = 6)
-rpart.plot(tree, main = "Decision Tree for House Price Prediction", extra = 101, box.palette = "RdBu", shadow.col = "gray", nn = TRUE)  
-=======
 run_tree_fn <- function(data) {
-  cat_data <- categorise_data_fn(data)
-  if (is.null(cat_data)) {
-    return(list(
-      error = "Dataset must include the house price columns (or categorised columns with priceCat)."
-    ))
-  }
+  training_data <- data
+  tree <- rpart(Price ~ Bedrooms + Bathrooms + Living_Area + Land_Area + Floors + Condition + Year_Built, data = training_data, method = "anova", minsplit = 2, maxdepth = 6)
 
-  training_data <- cat_data[!is.na(cat_data$priceCat), , drop = FALSE]
-  if (nrow(training_data) < 2) {
-    return(list(
-      error = "Not enough valid rows with a non-missing priceCat to train the Decision Tree."
-    ))
-  }
-
-  tree <- rpart(priceCat ~ ., data = training_data, method = "class", minsplit = 2, model = TRUE)
-
-  # Extract readable rules table from rpart.plot
   raw_rules <- rpart.rules(tree, style = "wide")
   rule_lines <- apply(raw_rules[, -(1:2), drop = FALSE], 1, function(r) {
     trimws(gsub("\\s+", " ", paste(r, collapse = " ")))
@@ -38,7 +17,7 @@ run_tree_fn <- function(data) {
     Condition = rule_lines,
     stringsAsFactors = FALSE
   )
-  preds <- predict(tree, training_data, type = "class")
+  preds <- predict(tree, training_data)
   accuracy <- mean(preds == training_data$priceCat) * 100
 
   status <- paste(
@@ -58,9 +37,5 @@ run_tree_fn <- function(data) {
 }
 
 plot_tree_fn <- function(tree) {
-  if (is.null(tree)) {
-    return(invisible(NULL))
-  }
-  rpart.plot(tree, extra = 104)
+  rpart.plot(tree, main = "Decision Tree for House Price Prediction", extra = 101, box.palette = "RdBu", shadow.col = "gray", nn = TRUE)
 }
->>>>>>> Stashed changes
