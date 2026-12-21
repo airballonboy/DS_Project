@@ -4,14 +4,14 @@ categorise_data_fn <- function(data) {
   cat_data <- data.frame(
     priceCat = cut(
         data$Price,
-        breaks = c(81000, 348000, 535000, 1600000),
+        breaks = quantile(data$Price, probs = c(0, 1/3, 2/3, 1), names = FALSE),
         labels = c("Low", "Medium", "High"),
         include.lowest = TRUE
     ),
 
     bedroomCount = cut(
         data$Bedrooms,
-        breaks = c(-Inf, 2, 4, Inf),
+        breaks = c(0, 2, 4, Inf),
         labels = c("Few", "Moderate", "Many"),
         include.lowest = TRUE
     ),
@@ -25,14 +25,14 @@ categorise_data_fn <- function(data) {
 
     livingAreaCat = cut(
         data$Living_Area,
-        breaks = c(370, 1530, 2180, 4800),
+        breaks = quantile(data$Living_Area, probs = c(0, 1/3, 2/3, 1), names = FALSE),
         labels = c("Small", "Medium", "Large"),
         include.lowest = TRUE
     ),
 
     landAreaCat = cut(
         data$Land_Area,
-        breaks = c(520, 5640, 8548, 27586),
+        breaks = quantile(data$Land_Area, probs = c(0, 1/3, 2/3, 1), names = FALSE),
         labels = c("Small", "Medium", "Large"),
         include.lowest = TRUE
     ),
@@ -53,7 +53,7 @@ categorise_data_fn <- function(data) {
 
     yearBuiltCat = cut(
         data$Year_Built,
-        breaks = c(1900, 1958, 1988, 2015),
+        breaks = quantile(data$Year_Built, probs = c(0, 1/3, 2/3, 1), names = FALSE),
         labels = c("1900-1958", "1956-1988", "1989-2015"),
         include.lowest = TRUE
     )

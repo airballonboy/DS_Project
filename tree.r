@@ -1,6 +1,4 @@
-install.packages("rpart")
 library(rpart)
-install.packages("rpart.plot")
 library(rpart.plot)
 
 run_tree_fn <- function(data) {

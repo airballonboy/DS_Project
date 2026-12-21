@@ -36,7 +36,9 @@ plot_visualization_fn <- function(data_clean, plot_type = "price_hist") {
   } else if (plot_type == "year_vs_price") {
     plot(data_clean$Year_Built,data_clean$Price, main= "Year of construction versus prices", xlab ="Year of construction", ylab = "prices",col="palevioletred" )
   } else if (plot_type == "price_outliers") {
-    boxplot(data_clean$Price, main= "Unusual house price", ylab= "house prices",col="pink")
+    boxplot(data_clean$Price, 
+            main= "Unusual house price", 
+            ylab= "house prices",col="pink")
   }
 
 }
