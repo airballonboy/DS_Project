@@ -208,6 +208,7 @@ server <- function(input, output, session) {
         "Bathrooms vs Prices (Boxplot)" = "bathrooms_vs_price",
         "Bedrooms vs Prices (Boxplot)" = "bedrooms_vs_price",
         "Condition vs Prices (Boxplot)" = "condition_vs_price",
+        "Condition vs Prices (Barplot)" = "condition_vs_price_bar",
         "Year Built vs Prices (Scatter)" = "year_vs_price",
         "Unusual House Price Outliers (Boxplot)" = "price_outliers"
       ),

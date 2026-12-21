@@ -33,6 +33,11 @@ plot_visualization_fn <- function(data_clean, plot_type = "price_hist") {
             xlab = "Condition",
             ylab = "Price",
             main = "House Prices VS Condition")
+  } else if (plot_type == "condition_vs_price_bar") {
+    barplot(data_clean$Price, data_clean$Condition,
+            xlab = "Condition",
+            ylab = "Price",
+            main = "House Prices VS Condition")
   } else if (plot_type == "year_vs_price") {
     plot(data_clean$Year_Built,data_clean$Price, main= "Year of construction versus prices", xlab ="Year of construction", ylab = "prices",col="palevioletred" )
   } else if (plot_type == "price_outliers") {
