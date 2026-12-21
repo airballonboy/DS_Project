@@ -1,6 +1,5 @@
 clean_data_fn <- function(data) {
   rows_before <- nrow(data)
-  cols_before <- ncol(data)
   data_clean <- data
 
   rows_before_unique <- nrow(data_clean)
@@ -8,9 +7,9 @@ clean_data_fn <- function(data) {
   duplicates_removed <- rows_before_unique - nrow(data_clean)
 
 
+  na_rows_removed <- sum(is.na(data))                          
 # 3. Check and remove missing or blank values
   data_clean <- na.omit(data_clean)          # Removes any rows with NA 
-  na_rows_removed <- sum(is.na(data_clean))                          
 
 # 4. Inspect outliers using boxplots 
   boxplot_price  <- boxplot(data_clean$Price, main = "Price Before", plot=FALSE)
@@ -92,7 +91,6 @@ clean_data_fn <- function(data) {
   report <- paste(
     sprintf("Rows before cleaning: %d", rows_before),
     sprintf("Rows after cleaning: %d", nrow(data_clean)),
-    sprintf("Columns: %d -> %d", cols_before, ncol(data_clean)),
     sprintf("Duplicates removed: %d", duplicates_removed),
     sprintf("Missing-value rows removed: %d", na_rows_removed),
     sprintf("Outlier rows removed: %d", outliers_removed),
